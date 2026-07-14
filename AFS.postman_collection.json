@@ -1,0 +1,753 @@
+{
+    "info": {
+        "name": "Advanced Filter System",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://afs.test/api/v1"
+        }
+    ],
+    "item": [
+        {
+            "name": "Articles",
+            "item": [
+                {
+                    "name": "get articles",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "filter by status",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[status]=published",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[status]",
+                                    "value": "published"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "views range",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[views][gte]=90000&filter[views][lte]=95000",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[views][gte]",
+                                    "value": "90000"
+                                },
+                                {
+                                    "key": "filter[views][lte]",
+                                    "value": "95000"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "published after date",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[published_at][gte]=2026-01-01",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[published_at][gte]",
+                                    "value": "2026-01-01"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "title contains",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[title][like]=laravel",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[title][like]",
+                                    "value": "laravel"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "status in",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[status][in]=draft,archived",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[status][in]",
+                                    "value": "draft,archived"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "not published yet",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[published_at][empty]=true",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[published_at][empty]",
+                                    "value": "true"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "by category name",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[category.name][like]=pattern",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[category.name][like]",
+                                    "value": "pattern"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "by author email",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[user.email]=user123@example.com",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[user.email]",
+                                    "value": "user123@example.com"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "by tags",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[tags.name][in]=laravel-1,query-2",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[tags.name][in]",
+                                    "value": "laravel-1,query-2"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "by commenter name",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[comments.user.name][like]=User 777",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[comments.user.name][like]",
+                                    "value": "User 777"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "search",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?search=scaling cloud",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "search",
+                                    "value": "scaling cloud"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "sort + includes",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?sort=-published_at&include=category,user,tags",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "sort",
+                                    "value": "-published_at"
+                                },
+                                {
+                                    "key": "include",
+                                    "value": "category,user,tags"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "pagination",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?sort=-views&per_page=5",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "sort",
+                                    "value": "-views"
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "invalid filter",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/articles?filter[content]=secret",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "articles"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[content]",
+                                    "value": "secret"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Comments",
+            "item": [
+                {
+                    "name": "get comments",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/comments?include=user,article",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "comments"
+                            ],
+                            "query": [
+                                {
+                                    "key": "include",
+                                    "value": "user,article"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "approved on laravel articles",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/comments?filter[is_approved]=1&filter[article.title][like]=laravel",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "comments"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[is_approved]",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "filter[article.title][like]",
+                                    "value": "laravel"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "by article category",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/comments?filter[article.category.name][like]=design",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "comments"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[article.category.name][like]",
+                                    "value": "design"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "search",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/comments?search=performance&sort=-created_at",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "comments"
+                            ],
+                            "query": [
+                                {
+                                    "key": "search",
+                                    "value": "performance"
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "-created_at"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Categories",
+            "item": [
+                {
+                    "name": "get categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/categories?sort=name",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "categories"
+                            ],
+                            "query": [
+                                {
+                                    "key": "sort",
+                                    "value": "name"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "by author name",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/categories?filter[articles.user.name][like]=User 42",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "categories"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[articles.user.name][like]",
+                                    "value": "User 42"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Tags",
+            "item": [
+                {
+                    "name": "get tags",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/tags?sort=name&per_page=50",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "tags"
+                            ],
+                            "query": [
+                                {
+                                    "key": "sort",
+                                    "value": "name"
+                                },
+                                {
+                                    "key": "per_page",
+                                    "value": "50"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "with published articles",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/tags?filter[articles.status]=published",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "tags"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[articles.status]",
+                                    "value": "published"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "get users",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "with published articles",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/users?filter[articles.status]=published",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter[articles.status]",
+                                    "value": "published"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "search",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/users?search=user123",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "search",
+                                    "value": "user123"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

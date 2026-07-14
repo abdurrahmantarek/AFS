@@ -1,66 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Advanced Filtering System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Laravel 10 project with list APIs for articles, comments, categories, tags and users. Each list API supports filtering on the model fields and relation fields (nested too), plus search, sorting and cursor pagination. The database is seeded with 450k+ records for performance testing.
 
-## About Laravel
+| Module | Relationships |
+|---|---|
+| Article | belongsTo User, belongsTo Category, belongsToMany Tag, hasMany Comment |
+| Comment | belongsTo Article, belongsTo User |
+| Category | hasMany Article |
+| Tag | belongsToMany Article |
+| User | hasMany Article, hasMany Comment |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Requirements
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.1+
+- Composer
+- MySQL
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## How to run
 
-## Learning Laravel
+```bash
+git clone https://github.com/abdurrahmantarek/AFS.git
+cd AFS
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+Create a MySQL database and set the credentials in `.env`:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Laravel Sponsors
+Then:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+php artisan migrate
+php artisan db:seed
+```
 
-### Premium Partners
+Seeding inserts around 455k rows (100k articles, 150k comments, 200k article_tag, 5k users) and takes about 10-15 seconds.
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+php artisan serve
+```
 
-## Contributing
+API base url: `http://localhost:8000/api/v1` (with Herd or Valet: `http://afs.test/api/v1`).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Tests
 
-## Code of Conduct
+```bash
+php artisan test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Tests use an in-memory SQLite database so no setup is needed. They cover direct field filters, relation and nested filters, search, sorting, pagination and validation errors.
 
-## Security Vulnerabilities
+## Test with Postman
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+There is a Postman collection in the project root: `AFS.postman_collection.json`.
 
-## License
+1. Import the file in Postman.
+2. The `base_url` variable is set to `http://afs.test/api/v1`. Change it to `http://localhost:8000/api/v1` if you use `php artisan serve`.
+3. Requests are organized into folders by module.
+4. For pagination, send the `pagination` request then follow the `links.next` url from the response.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Filter syntax
+
+```
+?filter[field]=value                  exact match
+?filter[field][op]=value              with operator
+?filter[relation.field][op]=value     related model field
+?filter[a.b.field][op]=value          nested relation field
+```
+
+Operators: `eq`, `neq`, `like`, `gt`, `gte`, `lt`, `lte`, `in` (comma separated), `empty` (true/false).
+
+Other parameters:
+
+```
+?sort=-published_at,title       "-" prefix means descending
+?search=laravel                 global search (own fields + relations)
+?include=category,user,tags     eager load relations
+?per_page=50                    1 to 100
+```
+
+Anything not whitelisted (filter, sort or include) returns a `422` with a message.
+
+## Performance notes
+
+Test dataset: 100k articles, 150k comments, 200k article_tag rows, 5k users. Most responses are between 15ms and 70ms locally.
+
+- All filterable and sortable columns are indexed + composite indexes like `(category_id, published_at)` and `(status, views)`. Filters are whitelisted, so nobody can filter on a column without an index.
+
+- Pagination is cursor based, not offset. Offset scans and throws away all rows before the page you asked for, so deep pages get slow. The cursor turns into a WHERE condition instead:
+
+  ```sql
+  WHERE views < 99997 OR (views = 99997 AND id < 40988)
+  ```
+
+  The database jumps directly to that position using the index, so every page costs the same. It also avoids a `COUNT(*)` on every request. Downside: next/prev links only, no page numbers.
+
+Seeding: the seeder uses `insert()` in chunks of 1000 rows instead of creating models one by one. The query log and query events are disabled during seeding because they eat memory on large datasets. Full seed takes about 12 seconds.
+
+## Enhancements
+
+- `spatie/laravel-query-builder` already does this job and could be used directly. I built the filtering from scratch to demonstrate my understanding of what happens behind the scenes and how to tune performance.
+
+- Caching, but only selectively. Caching every filter combination wouldn't help because the hit ratio would be low, and any write would flush everything. Instead, we could cache the most frequently hit URLs and small reference lists. We would then use model observers to invalidate the cache whenever a model is created, updated, or deleted.
